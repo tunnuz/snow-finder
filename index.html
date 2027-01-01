@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Snow finder</title>
+<meta name="claude:search" content="Snow finder is a small web app that finds the closest place in the UK with snow on the ground, for taking children out to play. Enter a town or postcode to see nearby snow with its depth, distance and directions, on an illustrated snowy hill with a map. Also a snow depth map, snow near me, or sledging finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find the closest place in the UK with snow on the ground.">
+<meta name="theme-color" content="#1769d2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231769d2'/%3E%3Cg stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M16 6v20M7.3 11l17.4 10M7.3 21l17.4-10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style-EZAKPN6A.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Where's the nearest snow?</h1>
+    <form id="form" role="search" autocomplete="off">
+      <div class="field">
+        <label for="place" class="sr">Town or postcode</label>
+        <input id="place" type="search" placeholder="Town or postcode" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list">
+        <ul id="options" role="listbox" aria-label="Matching places" hidden></ul>
+      </div>
+      <button id="locate" type="button">Use my location</button>
+    </form>
+    <p id="note" role="status"></p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="far" d="M0 150C160 60 300 70 450 130S760 190 900 110s230-60 300-30v180H0z"/>
+    <g id="trees"></g>
+    <path class="snow" d="M0 120c170 0 320 30 520 82s430 52 680 18v40H0z"/>
+    <path class="track" d="M196 139c130 14 230 40 330 66"/>
+    <g transform="translate(552 190) rotate(13)">
+      <path class="shade" d="M-50 24h112l-8 7h-96z"/>
+      <path class="sled" d="M-46 4h92c12 0 20-5 22-14l7 2c-2 14-13 21-28 21h-93z"/>
+      <path class="runner" d="M-34 13v9M30 13v9M-46 23H50c14 0 22-6 24-16"/>
+      <path class="coat" d="M-24 4c-6-26 2-46 18-46s24 18 22 46z"/>
+      <path class="leg" d="M6-6l30 4v8H-4z"/>
+      <path class="boot" d="M34-12h9l3 17H32z"/>
+      <path class="arm" d="M-2-28l28 12"/>
+      <circle class="skin" cx="-3" cy="-54" r="13"/>
+      <path class="hat" d="M-18-56c0-22 30-22 30 0z"/>
+      <circle class="snow" cx="-5" cy="-74" r="5"/>
+      <path class="scarf" d="M-14-42c8 4 16 4 22 0l1 6c-8 4-16 4-24 0zM-13-40l-26-6 2 9 24 5z"/>
+    </g>
+  </svg>
+</header>
+<main class="wrap">
+  <div id="progress" hidden><span></span><p></p></div>
+  <section id="answer" aria-live="polite"></section>
+  <fieldset id="levels"><legend>How much snow do you need?</legend></fieldset>
+  <fieldset id="needs"><legend>Only show places within 2 miles of</legend></fieldset>
+  <div class="cols">
+    <section aria-labelledby="listhead"><h2 id="listhead"></h2><ol id="list"></ol><button id="more" type="button" hidden>Show more places</button></section>
+    <section class="mapbox" aria-label="Map"><svg id="map" role="img" aria-label="Map of places with snow"></svg><p id="key"></p></section>
+  </div>
+  <section id="home"></section>
+</main>
+<footer><div class="wrap">
+  <h2>Before you set off</h2>
+  <p>Measured depths come from Met Office weather stations and are usually one to two hours old. Estimates come from a weather model and can be wrong, especially near hills. Check the roads and the forecast, and make sure the spot is open to the public: the map pin marks a weather station or a model point, not a playground. Car parks, toilets and cafés come from open map data, so check that they are open, especially in winter.</p>
+  <p class="small">Contains <a href="https://registry.opendata.aws/met-office-uk-land-observations/">Met Office UK Land Surface Observations</a>, British Crown copyright, Met Office, CC BY-SA. Estimates by <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0. Place names from <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0. Postcodes by <a href="https://postcodes.io/">postcodes.io</a>, containing OS, Royal Mail and National Statistics data, Crown copyright and database right. Car parks, toilets and parks © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, and cafés from <a href="https://overturemaps.org/">Overture Maps Foundation</a>, CDLA Permissive 2.0. Coastline from Natural Earth.</p>
+</div></footer>
+<script type="module" src="app-6XRXBPEK.js"></script>
+</body>
+</html>
